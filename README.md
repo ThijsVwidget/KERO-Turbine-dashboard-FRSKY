@@ -1,46 +1,68 @@
-# KERO — turbine dashboard widget for FrSky Ethos
+# KERO — turbine dashboard for FrSky Ethos
 
-A full-screen telemetry widget for RC turbine models, in one Lua file. No
-bitmaps, no asset folder, no external dependencies — everything is drawn
-with rectangles and text, so there is nothing to keep in sync and the
-layout scales to any widget zone.
+Everything your turbine is doing, on one screen you can actually read in
+the air.
 
-![Glass layout, ENGINE page](docs/images/glass-engine.png)
+Your ECU already sends a stream of numbers to the radio. KERO turns them
+into something you can take in at a glance: how hard the engine is
+working, how hot it is running, how much fuel is left and how many minutes
+that still buys you. Green is fine, amber means look, red means act — so
+you can check the engine without taking your eyes off the model for longer
+than a blink.
+
+![The ENGINE page](docs/images/glass-engine.png)
+
+It is one file. Copy it to your radio and you are done — no images to
+install, no extra folders, nothing that can fall out of step.
 
 ---
 
 ## The four pages
 
-Change page by touch on the tab bar, with PAGE UP / PAGE DOWN, or from an
-analog source you pick. All four shots below are the same moment in one
-flight: fuel down to 280 ml, just into the amber band, with one caution
-active.
+Swipe the tabs at the bottom, use PAGE UP / PAGE DOWN, or wire a switch to
+flip through them. Everything you see below is one moment in the same
+flight: tank down to 280 ml, just into the amber, with one caution showing.
 
-**ENGINE** — tape gauges for RPM, EGT, fuel and pump, each with its bands
-drawn in, plus endurance and a side panel of flight figures.
+### ENGINE — your main page
 
-![Glass ENGINE](docs/images/glass-engine.png)
+The four things that matter, each on its own bar with the safe, warning and
+danger zones already painted in. You are not reading numbers and working
+out whether they are good; you are looking at where the pointer sits. On the
+right, how long the fuel on board will still last.
 
-**FUEL** — tank state over the full width, flow, used, endurance and pump
-duty, and a graph of the flow over the last minute.
+![The ENGINE page](docs/images/glass-engine.png)
 
-![Glass FUEL](docs/images/glass-fuel.png)
+### FUEL — how long can I stay up
 
-**SYSTEM** — ECU and receiver packs against their low and critical
-thresholds, link quality, telemetry state, how many assigned sensors are
-alive, and the persistent counters.
+The tank across the full width, with your reserve marked in red so you can
+see how close you are to it. Underneath: how fast you are burning, how much
+is gone, how many minutes are left, and how hard the pump is working. The
+little graph tracks your burn over the last minute, so you can watch it
+climb as you open the throttle.
 
-![Glass SYSTEM](docs/images/glass-system.png)
+![The FUEL page](docs/images/glass-fuel.png)
 
-**ALERTS** — what is active now with severity and detail, an ACK ALL
-button, and a history of what cleared and how long it lasted.
+### SYSTEM — is everything still healthy
 
-![Glass ALERTS](docs/images/glass-alerts.png)
+Your ECU and receiver packs against the points where they get worrying, plus
+how good the radio link is, whether telemetry is still arriving, and how
+many of your sensors are actually reporting. It also keeps score across
+flights: total run time, how many starts, and the last fault it saw.
 
-> **Note:** the images above are renders of the layout geometry, not
-> photographs of a radio screen. Ethos draws with its own fixed font sizes,
-> so proportions on the radio differ slightly. Replace them with real
-> screenshots (Ethos saves to `/screenshots`) before relying on them.
+![The SYSTEM page](docs/images/glass-system.png)
+
+### ALERTS — what did I miss
+
+Anything out of order shows up here, colour coded by how much it matters,
+with the reason spelled out. One button acknowledges the lot. Underneath is
+the history, so after landing you can see that the EGT spiked for twelve
+seconds while you were busy flying.
+
+![The ALERTS page](docs/images/glass-alerts.png)
+
+> **About the pictures:** these are drawings of the layout, not photographs
+> of a radio screen. Ethos uses its own font sizes, so the real thing looks
+> very slightly different.
 
 ---
 
